@@ -1,0 +1,78 @@
+{
+  "dataset": "UCI AI4I 2020 Predictive Maintenance (ID=601, CC BY 4.0)",
+  "file_sha256": "e9b3dc735de4c06dbb8bb9f1b05d4c24a9293d06ad8177cf1ecca30b1f25fd2b",
+  "file_size_bytes": 523915,
+  "rows": 10000,
+  "columns": 14,
+  "missing_values_total": 0,
+  "duplicate_rows": 0,
+  "machine_failure_count": 339,
+  "machine_failure_rate_pct": 3.39,
+  "naive_always_normal_accuracy_pct": 96.61,
+  "failure_mode_counts": {
+    "TWF": 46,
+    "HDF": 115,
+    "PWF": 95,
+    "OSF": 98,
+    "RNF": 19
+  },
+  "multi_label_rows_gt1_mode": 23,
+  "inconsistent_rows": {
+    "failure_1_but_no_mode_flag": 9,
+    "failure_0_but_mode_flag_1": 18,
+    "rnf_1_with_failure_0": 18
+  },
+  "type_distribution": {
+    "L": 6000,
+    "M": 2997,
+    "H": 1003
+  },
+  "physics_ranges": {
+    "power_w_min_max": [
+      1148.44,
+      10469.92
+    ],
+    "temp_diff_k_min_max": [
+      7.6,
+      12.1
+    ],
+    "wear_torque_min_max": [
+      0.0,
+      16497.0
+    ]
+  },
+  "quality_audit": {
+    "missing_or_non_numeric_per_sensor": {
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 0,
+      "Torque [Nm]": 0,
+      "Tool wear [min]": 0
+    },
+    "infinite_values_per_sensor": {
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 0,
+      "Torque [Nm]": 0,
+      "Tool wear [min]": 0
+    },
+    "invalid_machine_types": [],
+    "invalid_binary_flag_rows": {
+      "Machine failure": 0,
+      "TWF": 0,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    },
+    "out_of_config_physical_bounds": {
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 0,
+      "Torque [Nm]": 0,
+      "Tool wear [min]": 0
+    },
+    "duplicate_udi_rows": 0,
+    "duplicate_product_id_rows": 0
+  }
+}

@@ -1,0 +1,31 @@
+# Environments & Secrets (NEVER commit .env)
+.venv/
+venv/
+.env
+*.key
+*.pem
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw/processed datasets, models & local SQLite databases
+data/raw/
+data/processed/
+data/synthetic/
+models/**/*.joblib
+models/**/*.pkl
+storage/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs & OS clutter
+logs/
+*.log
+.DS_Store
+Thumbs.db
+# Local IDE settings
+.vscode/

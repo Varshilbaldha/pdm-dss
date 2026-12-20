@@ -1,0 +1,50 @@
+project:
+  name: "ML-Based Predictive Maintenance DSS"
+  version: "1.1.0"
+  random_seed: 42
+  monitoring_only: true
+
+ingestion:
+  data_source: "csv"           # "csv" (default) | "json" | "serial" (future hardware hook)
+  max_upload_mb: 10            # SEC-02: Reject oversized API CSV uploads (HTTP 413)
+  max_batch_rows: 20000
+  local_chunk_size: 50000      # Chunked processing for large local datasets
+
+database:
+  url: "sqlite:///./storage/pdm_history.db"  # Stored outside public/static folders; WAL mode
+
+sensor_health_gate:
+  min_stream_std: 1.0e-5       # Stuck/dead sensor variance threshold (FR-02)
+  bounds_ai4i:
+    air_temp_k: [250.0, 360.0]
+    process_temp_k: [260.0, 380.0]
+    rotational_speed_rpm: [0.0, 6000.0]
+    torque_nm: [0.0, 200.0]
+    tool_wear_min: [0.0, 500.0]
+
+modules:
+  ai4i:
+    raw_csv_path: "data/raw/ai4i/ai4i2020.csv"
+    models_dir: "models/ai4i"
+    test_size: 0.20
+    cv_folds: 5
+    thresholds:
+      warning: 0.30
+      fault: 0.70
+      hysteresis_clear: 0.22
+      abstention_min_confidence: 0.60
+    alert_engine:
+      persistence_m: 4
+      persistence_n: 5
+      clear_consecutive: 5
+
+  module2:
+    dataset_choice: "azure_pdm"  # "azure_pdm" | "metropt3" | "cmapss"
+    raw_dir: "data/raw/module2"
+    models_dir: "models/module2"
+
+security:
+  rate_limit_batch: "10/minute"
+  rate_limit_chat: "15/minute"
+  llm_timeout_seconds: 10
+  llm_max_tokens: 450
